@@ -1,0 +1,2 @@
+-- Przykładowe dane
+-- Użyj `npx prisma db seed` zgodnie z instrukcjami.

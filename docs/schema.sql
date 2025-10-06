@@ -1,0 +1,3 @@
+-- Przybliżony schemat SQL (jeśli nie używasz Prisma)
+-- Używamy Prisma i migracji, ale tu dla wglądu:
+-- Tabele: users, point_ledger, ad_watch, payout_requests, redemptions

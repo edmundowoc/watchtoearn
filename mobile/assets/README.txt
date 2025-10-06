@@ -1,0 +1,1 @@
+Wstaw tutaj swoje ikony/aplikacyjne grafiki.

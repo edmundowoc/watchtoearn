@@ -1,0 +1,25 @@
+﻿# Node/JS
+node_modules/
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+
+# Expo / RN caches
+.expo/
+.expo-shared/
+dist/
+build/
+android/
+ios/
+
+# Env
+*.env
+backend/.env
+admin/.env
+mobile/.env
+
+# Prisma
+backend/prisma/*.db
+
+# Misc
+.DS_Store

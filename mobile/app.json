@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "WatchToEarn",
+    "slug": "watchtoearn",
+    "scheme": "watchtoearn",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "earn4",
+      "infoPlist": {
+        "GADApplicationIdentifier": "ca-app-pub-1234567890~1111111111"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "earn4",
+      "permissions": [],
+      "googleServicesFile": null
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "owner": "twoj-expo-username",
+    "plugins": [
+      [
+        "react-native-google-mobile-ads",
+        {
+          "android_app_id": "ca-app-pub-3863741589952539~1942472015",
+          "ios_app_id": "ca-app-pub-3863741589952539~1942472015"
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+
+// Schemat Prisma dla WatchToEarn (PostgreSQL)
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                  String   @id @default(cuid())
+  email               String   @unique
+  paypalEmail         String? 
+  passwordHash        String?
+  points              Int      @default(0)
+  referralCode        String   @unique
+  referredById        String?
+  referralStartedAt   DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  referredBy          User?    @relation("UserReferrals", fields: [referredById], references: [id])
+  referrals           User[]   @relation("UserReferrals")
+  ledger              PointLedger[]
+  adWatches           AdWatch[]
+  redemptions         Redemption[]
+  payoutRequests      PayoutRequest[]
+}
+
+model PointLedger {
+  id        String   @id @default(cuid())
+  userId    String
+  amount    Int
+  type      String   // 'watch' | 'invite_bonus' | 'referral_bonus' | 'redeem' | 'payout'
+  meta      String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model AdWatch {
+  id        String   @id @default(cuid())
+  userId    String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model PayoutRequest {
+  id          String   @id @default(cuid())
+  userId      String
+  points      Int
+  usdAmount   Float
+  paypalEmail String
+  status      String   @default("pending") // pending | approved | rejected | completed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model Redemption {
+  id        String   @id @default(cuid())
+  userId    String
+  codeKey   String   // 'girl' | 'boy' | 'accessory'
+  codeValue String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+

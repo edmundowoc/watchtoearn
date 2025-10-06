@@ -1,0 +1,31 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: watchtoearn
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  backend:
+    build: ../backend
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/watchtoearn?schema=public
+      - PORT=4000
+      - JWT_SECRET=dev
+      - ADMIN_API_KEY=devadmin
+      - SMTP_HOST=
+      - SMTP_PORT=587
+      - SMTP_USER=
+      - SMTP_PASS=
+      - EMAIL_FROM="WatchToEarn <noreply@example.com>"
+      - ADMIN_EMAIL=admin@example.com
+    ports:
+      - "4000:4000"
+volumes:
+  db_data:

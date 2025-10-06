@@ -1,0 +1,33 @@
+{
+  "cli": {
+    "version": ">= 14.0.0"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal"
+    },
+    "android-apk": {
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "android": {
+      "android": {
+        "buildType": "app-bundle"
+      }
+    },
+    "ios": {}
+  },
+  "submit": {
+    "android": {
+      "serviceAccountKeyPath": "./android-service-account.json"
+    },
+    "ios": {
+      "appleId": "TWOJ-APPLE-ID@EMAIL.PL"
+    }
+  }
+}
